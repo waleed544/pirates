@@ -8,7 +8,7 @@ const editCoverPicUrl =`${process.env.REACT_APP_API_URL}/users/updateUserCoverPi
 
 
 
-export default function ProfileCard({ name, photoSrc, backgroundSrc,userId,handleprofileupdate, handlecoverupdate}) {
+export default function ProfileCard({ name, photoSrc, backgroundSrc,userId,handleprofileupdate, handlecoverupdate,canEdit=true}) {
   const profilePicRef = useRef();
   const [profilePicPreview, setProfilePicPreview] = useState("");
   const coverPicRef = useRef();
@@ -17,6 +17,8 @@ export default function ProfileCard({ name, photoSrc, backgroundSrc,userId,handl
   const [profilePicFile,setProfilePicFile]=useState(null);
   const [coverPicFile,setCoverPicFile]=useState(null);
   const [loading, setLoading] = useState(false);
+
+
 
   function toggleEdit(){
     setIsEditing(false);
@@ -27,12 +29,16 @@ export default function ProfileCard({ name, photoSrc, backgroundSrc,userId,handl
   }
 
   function handleProfileClick() {
-    profilePicRef.current.click();
+    if(canEdit){
+      profilePicRef.current.click();
     setIsEditing(true);
+    }
   }
   function handleCoverClick() {
+    if(canEdit){
     coverPicRef.current.click();
     setIsEditing(true);
+    }
   }
 
   function handleProfileChange(e) {
@@ -89,32 +95,32 @@ if(loading) return <Spinner />
       style={{
         backgroundImage: `url(${
           !coverPicPreview
-            ? `${process.env.REACT_APP_API_URL}${backgroundSrc}`
+            ? backgroundSrc ?`${process.env.REACT_APP_API_URL}${backgroundSrc}`:"/assets/defcoverpic.PNG"
             : coverPicPreview
         })`,
       }}
     >
-      <input
+      {canEdit &&<input
         type="file"
         ref={coverPicRef}
         style={{ display: "none" }}
         onChange={handleCoverChange}
-      />
+      />}
       <div className="cover-name">
         <h1 className="display-5 fw-bold mx-5">{name}</h1>
       </div>
       <div className="insideHiddenDiv"  onClick={handleCoverClick}></div>
-      <input
+      {canEdit &&<input
         type="file"
         ref={profilePicRef}
         style={{ display: "none" }}
         onChange={handleProfileChange}
-      />
+      />}
       <img
         className="profileImg"
         src={
           !profilePicPreview
-            ? `${process.env.REACT_APP_API_URL}${photoSrc}`
+            ? photoSrc?`${process.env.REACT_APP_API_URL}${photoSrc}`: "/assets/defprofilepic.PNG"
             : profilePicPreview
         }
         alt={`${name}'s photo`}

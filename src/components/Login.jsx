@@ -41,7 +41,7 @@ function Signin() {
   return (
     <div className="container">
       <main className="form-signin w-100 m-auto mt-5 pt-5 d-flex align-items-center justify-content-center">
-        <form onSubmit={handle_request}>
+        <form onSubmit={handle_request} className="d-flex flex-column justify-content-center align-items-center  ">
           <img
             className="mb-4  img_form"
             src="/assets/pirates.jpg"
@@ -50,7 +50,7 @@ function Signin() {
             height="120"
             id="img_form"
           />
-          <h1 className="h3 mb-3 fw-normal text-center">Please sign in</h1>
+          <h1 className="h3 mb-3 fw-normal text-center"> Login</h1>
           <div className="form-floating">
             <input
               type="email"
@@ -85,6 +85,12 @@ function Signin() {
           <button className="btn btn-dark w-100 py-2 mt-3" type="submit">
             Login
           </button>
+           <Link
+                  className="btn btn-primary w-100 py-2 mt-3"
+                   to="/SignUp"
+                   >
+                    Don't Have An account?
+                  </Link>
           <p className="mt-5 mb-3  error">{error}</p>
           <p className="mt-5 mb-3 text-body-secondary error">© {currentYear}</p>
         </form>

@@ -3,7 +3,7 @@ import axios from "axios";
 
 const editUserInfoUrl = `${process.env.REACT_APP_API_URL}/users/updateUserInfo`;
 
-function InfoCard({ phone, email, age,userId,handlechange }) {
+function InfoCard({ phone, email, age,userId,handlechange,canEdit=true }) {
   const [isEdited, setIsEdited] = useState(false);
   const [editedPhone,setEditedPhone]=useState(phone);
   const [editedEmail,setEditedEmail]=useState(email);
@@ -49,9 +49,9 @@ function InfoCard({ phone, email, age,userId,handlechange }) {
               <div>{age}</div>
             </li>
           </ul>
-          <button className="btn btn-dark" onClick={handeltoggle}>
+         {canEdit&& <button className="btn btn-dark" onClick={handeltoggle}>
             Edit
-          </button>
+          </button>}
         </div>
       )}
 

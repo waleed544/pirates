@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const url = process.env.REACT_APP_API_URL;
 function Signin() {
@@ -30,7 +31,7 @@ function Signin() {
   return (
     <div className="container">
       <main className="form-signin w-100 m-auto mt-5 pt-5 d-flex align-items-center justify-content-center">
-        <form onSubmit={handle_request}>
+        <form onSubmit={handle_request}  className="d-flex flex-column justify-content-center align-items-center  ">
           <img
             className="mb-4  img_form"
             src="/assets/pirates.jpg"
@@ -39,7 +40,7 @@ function Signin() {
             height="120"
             id="img_form"
           />
-          <h1 className="h3 mb-3 fw-normal text-center">Please sign in</h1>
+          <h1 className="h3 mb-3 fw-normal text-center"> Sign Up</h1>
           <div className="form-floating">
             <input
               type="email"
@@ -77,6 +78,12 @@ function Signin() {
           >
             Sign Up
           </button>
+          <Link
+        className="btn btn-primary w-100 py-2 mt-3"
+         to="/login"
+         >
+          Already Have An account?
+        </Link>
 
           <p className="mt-5 mb-3 text-body-secondary">© 2025</p>
         </form>

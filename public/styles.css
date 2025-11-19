@@ -1,7 +1,6 @@
 /* sign in */
-.img_form{
+ .img_form{
     border-radius: 50%;
-    margin-left: 19%;
 }
 
 .gradient-background {
@@ -334,6 +333,63 @@
   overflow: hidden;
   width: 60%;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+.kebab {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  padding: 6px;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  color: white;
+  border-radius: 15px;
+  font-weight: 1000;
+  font-size: 22px;
+  cursor: pointer;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+}
+.kebablist {
+  position: absolute;
+  top: 40px;  
+  right: 18px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  /* start hidden */
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+
+  /* smooth animation */
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.kebablist.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.kebab-item {
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #333;
+  background: #fff;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.kebab-item:hover {
+  background: #e0e0e0; /* medium gray */
 }
 
 
@@ -360,10 +416,10 @@
 .profile-card-img {
   width: 100%;
   height: auto;
-  /* max-height: 220px; */
   object-fit: cover;
   display: block;
   flex-shrink: 0; 
+  max-height: 600px;
 }
 
 
@@ -435,6 +491,7 @@
     height: auto;
     min-height: none;
     max-height: none;
+    width: 100%;
   }
 }
 
@@ -497,4 +554,151 @@
   font-size: large;
   color: red;
   font-weight: 500;
+}
+
+/* .commentCard{
+  border-radius: 5px;
+  box-shadow: 1px 2px  #343a40;
+  padding:5px;
+  position: relative;
+} */
+ .commentCard {
+  background: #ffffff;              /* pure white background */
+  border-radius: 8px;              /* slightly more rounded */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* soft shadow for card effect */
+  padding: 4px 8px;
+  margin-bottom: 15px;             /* space between cards */
+  position: relative;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.commentCard p{
+  padding-left: 8px;
+}
+
+.commentCard:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15); /* stronger shadow on hover */
+  transform: translateY(-2px);            /* slight lift effect */
+}
+
+.comment-container {
+  overflow-y: auto;    /* enables vertical scroll if needed */
+  padding: 10px;
+  margin-top: 10px;
+  min-height: 400px;
+  width: 100%;
+  min-width: 100%;
+}
+.endofdiv{
+  position: absolute;
+  right: 12px;
+  border: none;
+  background: transparent;
+  z-index: 1000;
+}
+
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.lightbox.show {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.lightbox-img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 8px;
+  transition: transform 0.8s ease;
+}
+
+.lightbox.show .lightbox-img {
+  transform: scale(1);
+}
+
+.fullWidth{
+  width: 100%;
+}
+.padding{
+  padding: 25px;
+}
+
+.postCardInfo{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+}
+.endofline{
+  border: none;
+  background: transparent;
+  position: relative;
+  right: 0;
+}
+
+
+
+/* profile card*/
+
+.tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.tab-btn {
+  padding: 8px 16px;
+  border: none;
+  outline: none;
+  background: transparent;
+  border-radius: 9999px; /* fully rounded */
+  font-size: 15px;
+  font-weight: 500;
+  color: #444;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.tab-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.tab-btn.active {
+  background-color: #d6d6d6;
+  color: #000;
+}
+
+.close-btn {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #000; /* black color for X */
+  border-radius: 50%;
+  padding: 6px;
+  transition: background 0.2s ease-in-out, transform 0.1s;
+}
+
+.close-btn:hover {
+  background: #f0f0f0;
+  transform: scale(1.05);
 }

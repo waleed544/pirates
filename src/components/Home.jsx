@@ -13,6 +13,8 @@ import { useLocation } from "react-router-dom";
 
 const url = process.env.REACT_APP_API_URL;
 const getPostsUrl = `${process.env.REACT_APP_API_URL}/users/getAllPosts`;
+const chechUserInfoUrl = `${process.env.REACT_APP_API_URL}/users/checkUserHasInfo`;
+
 
 function Home() {
   const navigate = useNavigate();
@@ -27,10 +29,29 @@ function Home() {
     if (userid) {
       setUser(userid);
       console.log("User Id is " + userid);
+      const checkUserInfo=async()=>{
+        try{
+          const res=await axios.post(chechUserInfoUrl,{userId:userid});
+          if(res.data=="HasInfo"){
+            console.log("User Has Info Submitted");
+          }else if(res.data=="HasNoInfo"){
+             console.log("Has No Info Make it ");
+             navigate("/addAccount", { state: { userid: userid } });
+          }else{
+           console.log(res.data);
+           navigate("/SignUp");
+          }
+        } 
+        catch(err){
+          console.log("Error :"+err);
+        }
+      }
+      checkUserInfo();
     } else {
       navigate("/SignUp");
     }
   }, [userid, navigate]);
+
 
 
   useEffect(() => {
@@ -118,6 +139,14 @@ function Home() {
                 YouTube
               </a>
             </li>
+            <li className="nav-item">
+              <Link
+               className="nav-link fw-semibold" 
+               to="/SignUp"
+               >
+                Logout
+              </Link>
+            </li>
           </ul>
         </div>
       </nav>
@@ -141,14 +170,16 @@ function Home() {
             {posts.map((post)=>{
               return<PostCardHome
               key={post.id}
+              id={post.id}
               profilePicUrl={post.profilepic_url}
               name={post.name}
               imageUrl={post.img_url}
               title={post.title}
               body={post.content}
+              userId={userid}
+              postUserId={post.user_id}
             />
             })}
-           
           </div>
         </div>
       </section>

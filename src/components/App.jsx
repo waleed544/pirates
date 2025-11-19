@@ -7,6 +7,7 @@ import Home from './Home';
 import AddAccount from './AddAccount';
 import Main from './Main'
 import Profile from './Profile';
+import ProfileToOthers from './ProfileToOthers';
 
 
 const _router=createBrowserRouter([
@@ -30,10 +31,10 @@ const _router=createBrowserRouter([
     path :"/AddAccount",
     element:<AddAccount />
    },
-  //  {
-  //   path :"/main",
-  //   element:<Main />
-  //  },
+   {
+    path :"/ProfileToOthers",
+    element:<ProfileToOthers />
+   },
   {
     path :"/profile",
     element:<Profile />

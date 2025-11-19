@@ -22,11 +22,11 @@ const checkUserInfoUrl=`${process.env.REACT_APP_API_URL}/users/getInfo`;
 function Profile() {
    const navigate = useNavigate();
   const location = useLocation();
-  const { userid } = location.state || {}; // safely get userid
+  const { userid } = location.state || {}; 
   console.log("UserID:", userid);
   const [posts, setPosts] = useState([]);
   const [userInfo,setUserInfo]=useState({});
-  const [loading, setLoading] = useState(true); // track loading state
+  const [loading, setLoading] = useState(true); 
 
   
 
@@ -193,6 +193,7 @@ function Profile() {
             ? posts.map((post) => (
                 <PostCard
                   key={post.id}
+                  userId={userid}
                   id={post.id}
                   imageUrl={post.img_url}
                   title={post.title}
